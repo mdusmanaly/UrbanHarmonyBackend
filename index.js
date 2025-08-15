@@ -8,13 +8,18 @@ import {config} from "dotenv";
 import { checkRoleForAdmin } from "./middlewares/checkRole.js";
 import adminRoute from "./routes/adminRoute.js";
 import cors from "cors";
+import path from "path";
+import { fileURLToPath } from "url";
 const app = express();
 
 config();
 app.use(express.json());
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+app.use('/assets',express.static(path.join(__dirname,'assets')));
 app.use(cors({
       origin: '*', 
-  methods: ['GET', 'POST', 'PUT', 'DELETE'],
+//   methods: ['GET', 'POST', 'PUT', 'DELETE'],
   allowedHeaders: ['Content-Type', 'Authorization']
 }));
 app.use("/static",staticRoutes);

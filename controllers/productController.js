@@ -12,15 +12,14 @@ export const getAllProducts=async(req,res)=>{
                 return res.send({status:200,message:limitedCachedData});
             }
             const products = await productModel.find().limit(5).populate("category");
-            console.log("the products: ",products);
             await setLimitProductCache(products)
             return res.send({status:200,message:products});
         }
         const productFromCache=await getProductsCache();
-        console.log("the result is: ",productFromCache);
         if(productFromCache != undefined)return res.send({status:200,message:productFromCache});
         const result = await productModel.find().limit(15).populate("category");
         await setProductsCache(result);
+        console.log("im here");
         return res.send({status:200,message:result});
     } catch (error) {
        return res.send({status:400,message:"Error in getting all products"}); 

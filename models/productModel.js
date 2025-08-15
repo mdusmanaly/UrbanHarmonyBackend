@@ -24,6 +24,10 @@ const productSchema=new Schema({
         type:String,
         enum:["Active","Deactive"],
         default:"Active"
+    },
+    isAvailable:{
+        type:Boolean,
+        default:true
     }
 });
 const productModel=model("Product",productSchema);
